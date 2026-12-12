@@ -1,0 +1,7 @@
+# Skill tag quality audit
+Anonymous interview work sample. Python 3.9+; standard library only.
+Run `python analysis.py` from this directory to regenerate labels.csv and metrics.json. The original supplied CSVs are in data/. Open labels.csv in Excel or any CSV viewer. The report is the one-page submission write-up.
+
+Each JD is evaluated independently. Required skills are extracted from explicit requirement sentences; optional skills from bonus/nice-to-have/plus sentences. All 50 rows must parse and all gold skills must belong to the supplied vocabulary. The dataset uses consistent templates; this parser is not a general-purpose production extractor. No external data used. The alias dictionary is explicit; API is not equivalent to REST APIs. Social Media is interpreted as Social Media Marketing in the marketing context of JD045. Normalized tags are deduplicated per JD. Wrong tags are partitioned into optional, unsupported approved skills, and outside-vocabulary/ambiguous tags. Missing required skills are counted separately. The alternate policy counts optional skills as positives. Metrics are micro-averaged across JD-skill pairs, not averaged across descriptions.
+
+AI disclosure: ChatGPT drafted the rubric, extraction/evaluation code, labels, analysis and report. The code was executed on the supplied files. No applicant edits or independent human verification are claimed. Review the labels and document any edits before submitting.
